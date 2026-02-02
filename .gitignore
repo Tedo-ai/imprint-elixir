@@ -1,0 +1,24 @@
+# Dependencies
+/deps/
+/_build/
+
+# Generated on crash by the VM
+erl_crash.dump
+
+# Generated files
+*.beam
+*.ez
+
+# Editor
+.elixir_ls/
+.vscode/
+*.swp
+*.swo
+*~
+
+# macOS
+.DS_Store
+
+# Environment
+.env
+.env.local

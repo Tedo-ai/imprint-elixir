@@ -212,3 +212,14 @@ Imprint.Client.flush()
 ## License
 
 MIT
+
+## Async Export Rule
+
+Imprint SDKs **must not perform HTTP on the caller (request) thread**. Recording
+a span/log/metric is a non-blocking enqueue; reaching `batch_size` signals the
+background worker, which owns all export I/O. Buffer overflow drops (backpressure).
+Synchronous flush is only allowed at shutdown.
+
+**This SDK:** ⚠️ must fix — recording is an async cast (caller safe), but HTTP runs inside the GenServer and head-of-line-blocks telemetry; offload the flush to a Task/sender process.
+
+Full rule + runtime-specific guidance: `imprint-internal/docs/sdk-async-export-rule.md`.
